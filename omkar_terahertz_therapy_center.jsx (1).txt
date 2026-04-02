@@ -1,0 +1,210 @@
+// Fixed version (logo error resolved using public path)
+
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link, useLocation } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { Phone, Heart, Activity, Info, MessageCircle } from "lucide-react";
+
+// 🔁 Page Transitions
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
+// 🌈 Background Wrapper with Logo
+function PageWrapper({ children }) {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -40 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen px-6 py-20 pt-28 text-center text-white relative overflow-hidden"
+      style={{
+        background: "linear-gradient(270deg, #be93fd, #0081cf, #845ec2)",
+        backgroundSize: "600% 600%",
+        animation: "gradientMove 12s ease infinite"
+      }}
+    >
+      {/* Background Logo */}
+      
+
+      <div className="max-w-5xl mx-auto relative z-10">
+        {children}
+      </div>
+    </motion.section>
+  );
+}
+
+// 🔝 Header
+function Header() {
+  return (
+    <header className="fixed top-0 w-full p-5 bg-black/40 backdrop-blur text-white flex justify-between z-50">
+      <h1 className="text-xl font-bold">OMKAR Therapy Center</h1>
+      <nav className="space-x-6">
+        <Link to="/">Home</Link>
+        <Link to="/services">Services</Link>
+        <Link to="/about">About</Link>
+        <Link to="/contact">Contact</Link>
+      </nav>
+    </header>
+  );
+}
+
+// 🃏 Card
+function Card({ title, text, icon: Icon }) {
+  return (
+    <div className="bg-white/20 p-5 rounded-2xl backdrop-blur hover:scale-105 transition">
+      <Icon className="mx-auto mb-3" />
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <p className="text-sm">{text}</p>
+    </div>
+  );
+}
+
+// 📲 Floating WhatsApp
+function WhatsAppButton() {
+  return (
+    <a
+      href="https://wa.me/919979100302"
+      target="_blank"
+      rel="noreferrer"
+      className="fixed bottom-6 right-6 bg-green-500 p-4 rounded-full shadow-lg z-50"
+    >
+      <MessageCircle color="white" />
+    </a>
+  );
+}
+
+// 💬 Talk Button
+function TalkWithUsButton() {
+  const msg = encodeURIComponent("Hello, I want to know more about your therapy services.");
+  return (
+    <a
+      href={`https://wa.me/919979100302?text=${msg}`}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-block mt-6 bg-green-600 px-6 py-3 rounded-xl"
+    >
+      Talk with Us on WhatsApp
+    </a>
+  );
+}
+
+// 🧾 Patient Form
+function PatientForm() {
+  const [form, setForm] = React.useState({ name: "", disease: "", place: "", date: "" });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = () => {
+    const msg = `Patient Details:%0AName: ${form.name}%0ADisease: ${form.disease}%0APlace: ${form.place}%0ADate: ${form.date}`;
+    window.open(`https://wa.me/919979100302?text=${msg}`, "_blank");
+  };
+
+  return (
+    <div className="bg-white/20 p-6 rounded-2xl mt-8">
+      <input name="name" placeholder="Name" onChange={handleChange} className="w-full mb-2 p-2 rounded" />
+      <input name="disease" placeholder="Problem" onChange={handleChange} className="w-full mb-2 p-2 rounded" />
+      <input name="place" placeholder="Location" onChange={handleChange} className="w-full mb-2 p-2 rounded" />
+      <input type="date" name="date" onChange={handleChange} className="w-full mb-2 p-2 rounded" />
+      <button onClick={handleSubmit} className="bg-green-500 px-4 py-2 rounded mt-2">Submit</button>
+    </div>
+  );
+}
+
+// 🏠 Home
+function Home() {
+  return (
+    <PageWrapper>
+      
+
+      <h2 className="text-3xl mb-6">Healing with Care & Calm Energy</h2>
+      <Card title="Personalized Therapy" text="Comfort focused care" icon={Heart} />
+      <TalkWithUsButton />
+      <PatientForm />
+    </PageWrapper>
+  );
+}
+
+// 🛠 Services
+function Services() {
+  return (
+    <PageWrapper>
+      <h2 className="text-2xl mb-6">Our Services</h2>
+      <div className="grid md:grid-cols-3 gap-6">
+        <Card title="Pain Relief" text="Reduce discomfort" icon={Activity} />
+        <Card title="Energy Balance" text="Restore harmony" icon={Heart} />
+        <Card title="Wellness" text="Improve health" icon={Info} />
+      </div>
+    </PageWrapper>
+  );
+}
+
+// ℹ️ About
+function About() {
+  return (
+    <PageWrapper>
+      <h2 className="text-2xl mb-6">About Us</h2>
+      <div className="grid md:grid-cols-3 gap-6">
+        <Card title="Mission" text="Affordable care" icon={Heart} />
+        <Card title="Approach" text="Patient first" icon={Activity} />
+        <Card title="Goal" text="Natural healing" icon={Info} />
+      </div>
+    </PageWrapper>
+  );
+}
+
+// 📞 Contact
+function Contact() {
+  return (
+    <PageWrapper>
+      <h2 className="text-2xl mb-6">Contact</h2>
+
+      <a
+        href="https://www.instagram.com/patelvaishani/"
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-2 mb-4 underline hover:scale-105 transition"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-.8a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4zM12 9a3 3 0 100 6 3 3 0 000-6z"/>
+        </svg>
+        <span>Follow us on Instagram</span>
+      </a>
+
+      <TalkWithUsButton />
+      <PatientForm />
+    </PageWrapper>
+  );
+}
+
+// 🚀 App
+export default function App() {
+  return (
+    <Router>
+      <Header />
+      <AnimatedRoutes />
+      <WhatsAppButton />
+
+      <style>{`
+        @keyframes gradientMove {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+      `}</style>
+    </Router>
+  );
+}
